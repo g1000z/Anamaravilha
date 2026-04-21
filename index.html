@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Para Ana ❤️</title>
 
+<!-- 🚫 REMOVE IMAGEM DA PRÉVIA -->
+<meta property="og:title" content="Para Ana ❤️">
+<meta property="og:description" content="isso não é um site qualquer..." />
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://via.placeholder.com/1x1.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Para Ana ❤️">
+<meta name="twitter:description" content="isso não é um site qualquer...">
+
 <style>
   body {
     margin: 0;
@@ -35,7 +45,6 @@
     transform: translateY(0);
   }
 
-  /* 🔲 BOTÃO QUADRADO REAL */
   button {
     margin-top: 20px;
     padding: 14px 20px;
@@ -45,7 +54,7 @@
     font-size: 16px;
     cursor: pointer;
     transition: 0.3s;
-    border-radius: 0; /* REMOVE arredondamento */
+    border-radius: 0;
   }
 
   button:hover {
@@ -110,7 +119,6 @@ function proximaTela() {
   setTimeout(() => {
     document.getElementById("conteudo").classList.remove("hidden");
 
-    
     if (!started) {
       const iframe = document.getElementById("ytplayer");
       iframe.src += "&autoplay=1";
