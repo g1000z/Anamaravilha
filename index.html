@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ana ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .container {
+    max-width: 400px;
+    padding: 20px;
+  }
+
+  h1, p {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 1s ease;
+  }
+
+  .show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* 🔲 BOTÃO QUADRADO REAL */
+  button {
+    margin-top: 20px;
+    padding: 14px 20px;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 0; /* REMOVE arredondamento */
+  }
+
+  button:hover {
+    background: white;
+    color: black;
+  }
+
+  img {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 20px;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: 1.5s ease;
+  }
+
+  img.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1 id="texto1" class="show">isso não é um site qualquer...</h1>
+
+  <button id="btn1" onclick="proximaTela()">continua?</button>
+
+  <div id="conteudo" class="hidden">
+    <h1 id="texto2">eu pensei bastante antes de fazer isso</h1>
+    <p id="texto3">mas tem coisas que não dá pra guardar</p>
+
+    <img id="foto" src="https://i.ibb.co/cXszPNYv/popoula.jpg" alt="foto especial">
+
+    <p id="texto4">eu acho que gosto de você mais do que deveria...</p>
+
+    <button id="btnFinal" onclick="final()">responde com sinceridade?</button>
+  </div>
+
+</div>
+
+<!-- 🔇 Player invisível em background -->
+<iframe id="ytplayer"
+style="position:absolute; width:0; height:0; border:0;"
+src="https://www.youtube.com/embed/B9o-0Inz04s?enablejsapi=1&controls=0&loop=1&playlist=B9o-0Inz04s"
+allow="autoplay">
+</iframe>
+
+<script>
+let started = false;
+
+function proximaTela() {
+  document.getElementById("btn1").style.display = "none";
+  document.getElementById("texto1").classList.remove("show");
+
+  setTimeout(() => {
+    document.getElementById("conteudo").classList.remove("hidden");
+
+    // 🎵 toca em background após clique
+    if (!started) {
+      const iframe = document.getElementById("ytplayer");
+      iframe.src += "&autoplay=1";
+      started = true;
+    }
+
+    setTimeout(() => texto2.classList.add("show"), 500);
+    setTimeout(() => texto3.classList.add("show"), 1500);
+    setTimeout(() => foto.classList.add("show"), 2500);
+    setTimeout(() => texto4.classList.add("show"), 4000);
+
+  }, 500);
+}
+
+function final() {
+  document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;">
+      <div>
+        <h1 style="font-size:28px;">quer sair comigo?</h1>
+        <p>prometo que vai valer a pena ❤️</p>
+      </div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
